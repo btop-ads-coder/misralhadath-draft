@@ -173,3 +173,21 @@ body.drawer-open{overflow:hidden}
 .ad-slot-inline{margin:0 0 16px}
 
 .hero{align-items:start}
+/* Article share buttons */
+.share-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 4px}
+.share-btn{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:6px 13px;border-radius:9px;border:1px solid transparent;color:#fff;font:inherit;font-weight:800;font-size:.9rem;line-height:1.2;cursor:pointer;text-decoration:none}
+.share-btn svg{width:18px;height:18px;fill:currentColor;flex:none}
+.share-btn:hover{filter:brightness(1.1);color:#fff}
+.share-btn:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.share-facebook{background:#1877f2}
+.share-whatsapp{background:#1f9d4d}
+.share-x{background:#111;border-color:#444}
+.share-telegram{background:#229ed9}
+.share-copy{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.share-copy:hover{color:var(--red);border-color:var(--red);filter:none}
+.share-native{background:var(--red)}
+.share-status{font-size:.88rem;font-weight:800;color:#1f9d4d;min-height:1.2em}
+:root[data-theme=dark] .share-status{color:#5fd68a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .share-status{color:#5fd68a}}
+@media (max-width:480px){.share-btn{padding:6px 10px;font-size:.84rem}.share-btn span{display:inline}}
+.share-btn[hidden]{display:none}

@@ -25,3 +25,40 @@
     show(0);start();
   }
 })();
+/* Article share buttons */
+(function(){
+  var rows=[].slice.call(document.querySelectorAll(".share-row"));
+  if(!rows.length)return;
+  var canon=document.querySelector('link[rel="canonical"]');
+  var url=(canon&&canon.href)?canon.href:location.href.split("#")[0];
+  var h1=document.querySelector("article.post h1");
+  var title=(h1?h1.textContent:document.title).trim();
+  var u=encodeURIComponent(url),t=encodeURIComponent(title);
+  var links={
+    facebook:"https://www.facebook.com/sharer/sharer.php?u="+u,
+    whatsapp:"https://wa.me/?text="+t+"%20"+u,
+    x:"https://twitter.com/intent/tweet?url="+u+"&text="+t,
+    telegram:"https://t.me/share/url?url="+u+"&text="+t
+  };
+  var mobile=window.matchMedia&&window.matchMedia("(max-width:768px)").matches;
+  function fallbackCopy(text){
+    var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+    var ok=false;try{ok=document.execCommand("copy");}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+  rows.forEach(function(row){
+    Object.keys(links).forEach(function(k){var a=row.querySelector('[data-net="'+k+'"]');if(a)a.href=links[k];});
+    var status=row.querySelector(".share-status");
+    var copy=row.querySelector('[data-net="copy"]');
+    if(copy)copy.addEventListener("click",function(){
+      function done(ok){status.textContent=ok?"تم نسخ الرابط":"انسخ الرابط من شريط العنوان";setTimeout(function(){status.textContent="";},2500);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){done(true);},function(){done(fallbackCopy(url));});}
+      else done(fallbackCopy(url));
+    });
+    var nat=row.querySelector('[data-net="native"]');
+    if(nat&&mobile&&typeof navigator.share==="function"){
+      nat.hidden=false;
+      nat.addEventListener("click",function(){navigator.share({title:title,url:url}).catch(function(){});});
+    }
+  });
+})();
